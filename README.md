@@ -1,5 +1,9 @@
 # Atlas
 
+[Open the live Atlas demo](https://atlas-five-phi-11.vercel.app/)
+
+Try the planner, focus timer and task workspace with sample data. Your workspace is tied to this browser profile. AI generation is disabled in the public demo.
+
 Atlas is a productivity workspace for turning goals and unstructured notes into reviewed action plans, organizing work by date, focusing in timed sessions, and understanding progress from recorded activity.
 
 ## Features
@@ -122,7 +126,7 @@ Anyone with the secret or access to the same browser profile can use the workspa
 
 1. **Release gate.** After approval, use the clean release commit on the production branch in a private personal GitHub repository. Limit hosting integrations to Atlas. Use Supabase Free, Render Free and Vercel Hobby for personal non-commercial use. Decline trials, paid resources and upgrades. Choose a stable production hostname for Vercel. Keep preview origins out of CORS.
 2. **Supabase.** Create an empty project near the Render region. Disable the Data API and enable SSL enforcement. Follow the role setup below before connecting Render. Use the [session pooler](https://supabase.com/docs/guides/database/connecting-to-postgres) for IPv4. Never upload local JSON, environment files, database dumps or backups.
-3. **Render.** New > Blueprint, select the approved branch and root `render.yaml`. Confirm a single Free Node web service, root `backend`, Node 24, build `npm ci --omit=dev`, start `npm start`, health path `/api/health`, automatic deploys off. Supply only `DATABASE_URL` and `PUBLIC_ORIGIN` at the prompts. The latter is the exact planned Vercel origin including https, without a trailing slash. Keep the assigned PORT and exclude shared environment groups and provider keys. Verify GET /api/health returns 200 and an unauthenticated GET /api/workspace returns 401. Stop on any TLS or privilege error.
+3. **Render.** New > Blueprint, select the approved branch and root `render.yaml`. Confirm a single Free Node web service, root `backend`, Node 24, build `npm ci --omit=dev`, start `npm start`, health path `/api/health`, automatic deploys off. Supply only `DATABASE_URL` and `PUBLIC_ORIGIN` at the prompts. The latter is the exact planned Vercel origin including https, without a trailing slash. Keep the assigned PORT and exclude shared environment groups and provider keys. Verify GET /api/health returns 200 and an unauthenticated GET /api/workspace returns 401. For the Supabase session pooler, mount the official Supabase root certificate as a Render secret file named `prod-ca-2021.crt` and set `NODE_EXTRA_CA_CERTS=/etc/secrets/prod-ca-2021.crt`. Keep certificate verification enabled. Stop on any TLS or privilege error.
 4. **Vercel.** Add New > Project, import the approved branch, set Root Directory to `frontend`, framework Vite, Node 24.x, install `npm ci`, build `npm run build`, output `dist`. Set production `VITE_API_URL` to the assigned Render HTTPS origin without /api or a trailing slash and `VITE_ENABLE_AI=false`. Rebuild after changes. If Vercel assigns a different hostname, correct PUBLIC_ORIGIN in Render and restart the API before testing. Keep a stable frontend origin for browser storage.
 5. Use two separate browser profiles. Confirm a new workspace is empty, add synthetic tasks and reminders, reload and restart the API, then verify both persistence and separation. Confirm blocked origins and missing credentials fail. Verify both AI endpoints return 503 for valid requests with a test workspace credential. Check the first visit after idle and the retry button. Never use personal data for these checks.
 
