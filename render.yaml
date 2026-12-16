@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: atlas-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATABASE_URL
+        sync: false
+      - key: PUBLIC_ORIGIN
+        sync: false
+      - key: DATABASE_POOL_MAX
+        value: "4"
+      - key: MAX_NEW_WORKSPACES_PER_IP
+        value: "20"
+      - key: MAX_WORKSPACES
+        value: "500"
+      - key: MAX_DOCUMENT_BYTES
+        value: "262144"
+      - key: AI_PROVIDER
+        value: gemini
+      - key: AI_QUOTA_WORKSPACE
+        value: "3"
+      - key: AI_QUOTA_IP
+        value: "8"
+      - key: AI_QUOTA_GLOBAL
+        value: "30"
+      - key: AI_QUOTA_WINDOW_MS
+        value: "86400000"

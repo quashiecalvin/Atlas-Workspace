@@ -1,0 +1,13 @@
+node_modules/
+
+# Runtime JSON storage — recreated on boot if absent
+data/
+*.tmp
+
+# Local environment files — never committed.
+# .env.example is the committed template and is re-allowed below; the negation
+# must stay last, because `.env.*` would otherwise match it too.
+.env
+.env.*
+.envrc
+!.env.example
