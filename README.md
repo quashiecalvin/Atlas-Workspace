@@ -1,10 +1,28 @@
 # Atlas
 
-[Open the live Atlas demo](https://atlas-five-phi-11.vercel.app/)
+[Open the live Atlas demo](https://atlas-five-phi-11.vercel.app/) · [Portfolio case study](PORTFOLIO-CASE-STUDY.md)
 
-Try the planner, focus timer and task workspace with sample data. Your workspace is tied to this browser profile. AI generation is disabled in the public demo.
+Create a task, plan your day and start a focus session. Your workspace is tied to this browser profile. AI generation is disabled in the public demo.
 
 Atlas is a productivity workspace for turning goals and unstructured notes into reviewed action plans, organizing work by date, focusing in timed sessions, and understanding progress from recorded activity.
+
+![Today in Dark Sage with a list of tasks and a completion ring](docs/screenshots/today.webp)
+
+The screenshots use synthetic tasks and activity. New visitors start with an empty workspace.
+
+<details>
+<summary>Explore the planner, goal map and mobile layouts</summary>
+
+| Daily Planner · Botanical | Goal Map · Dark Sage |
+| --- | --- |
+| ![Proposed daily schedule](docs/screenshots/daily-planner.webp) | ![Connected goals and tasks](docs/screenshots/goal-map.webp) |
+
+<p align="center">
+  <img src="docs/screenshots/focus-sanctuary.webp" width="36%" alt="Focus Sanctuary timer on mobile">
+  <img src="docs/screenshots/insights.webp" width="36%" alt="Productivity Insights charts on mobile">
+</p>
+
+</details>
 
 ## Features
 
