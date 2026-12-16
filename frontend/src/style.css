@@ -90,3 +90,6 @@
   line-height: 1.5;
 }
 .startup strong { color: var(--ink); max-width: 38ch; font: 600 18px/1.4 Manrope, sans-serif; }
+.task-added:not(:empty){padding-top:12px;color:var(--green);font-size:14px;font-weight:600}
+.ai-form-bottom #demo-note{font-size:12px;max-width:34ch}
+@media(max-width:480px){.ai-form-bottom:has(#demo-note){flex-wrap:wrap}}
